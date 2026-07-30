@@ -693,21 +693,21 @@ err_create_audio_hw:
 }
 
 static struct hw_module_methods_t legacy_audio_module_methods = {
-        open: legacy_adev_open
+        .open = legacy_adev_open
 };
 
 struct legacy_audio_module HAL_MODULE_INFO_SYM = {
-    module: {
-        common: {
-            tag: HARDWARE_MODULE_TAG,
-            module_api_version: AUDIO_MODULE_API_VERSION_0_1,
-            hal_api_version: HARDWARE_HAL_API_VERSION,
-            id: AUDIO_HARDWARE_MODULE_ID,
-            name: "LEGACY Audio HW HAL",
-            author: "The Android Open Source Project",
-            methods: &legacy_audio_module_methods,
-            dso : NULL,
-            reserved : {0},
+    .module = {
+        .common = {
+            .tag = HARDWARE_MODULE_TAG,
+            .module_api_version = AUDIO_MODULE_API_VERSION_0_1,
+            .hal_api_version = HARDWARE_HAL_API_VERSION,
+            .id = AUDIO_HARDWARE_MODULE_ID,
+            .name = "LEGACY Audio HW HAL",
+            .author = "The Android Open Source Project",
+            .methods = &legacy_audio_module_methods,
+            .dso = NULL,
+            .reserved = {0},
         },
     },
 };
